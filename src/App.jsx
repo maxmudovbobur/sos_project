@@ -1,81 +1,43 @@
 import React from "react";
-import { Routes, Route, Navigate, Outlet } from "react-router-dom";
-import { useTheme } from "../src/Context/ThemeContext.jsx";
+import { Routes, Route } from "react-router-dom";
 
-import MainLayout from "./components/MainLayout";
-import Dashboard from "./components/Dashbord/Dashbord";
-import TalantHome from "./components/TalantHome/TalantHome";
-import SignIn from "./pages/Auth/SignIn";
-import RegistrationForm from "./pages/RegistrationPage/RegistrationPage";
-import RegistrationFormStepTwo from "./pages/RegistrationFormStepTwo/RegistrationFormStepTwo";
-import RegistrationFormStepThree from "./pages/RegistrationFormStepThree/RegistrationFormStepThree";
-import JobMatches from "./components/JobMatches/JobMatches";
-import ProfilePage from "./components/MyProfile/MyProfile";
-import JobDetail from "./components/JobDetail/JobDetail";
-import JobAlerts from "./components/JobAlerts/JobAlerts";
-import CompanyDetail from "./components/CompanyDetail/CompanyDetail";
-import Faq from "./pages/Faq/Faq";
-import Contact from "./pages/Contact/Contact";
-import VerifyAccount from "./pages/VerifyAccount/VerifyAccount";
-import Setting from "./pages/Setting/Setting";
-import ForgotPassword from "./pages/ResetPassword/ResetPassword";
-import HomeJob from "./pages/HomeJob/HomeJob.jsx";
-import Congratulations from "./components/Congratulations/Congratulations.jsx";
-import HomeTalents from "./components/HomeTalents/HomeTalents.jsx";
-import Reactions from "./pages/Reactions/Reactions.jsx";
+// CSS va Pages
+import "./index.css";
+import LoginPage from "./loginpage/LoginPage"; // Login sahifasini import qiling
+import Andijon from "./pages/Andijon";
+import Buxoro from "./pages/Buxoro";
+import Fargona from "./pages/Fargona";
+import Jizzax from "./pages/Jizzax";
+import Xorazm from "./pages/Xorazm";
+import Namangan from "./pages/Namangan";
+import Navoiy from "./pages/Navoiy";
+import Qashqadaryo from "./pages/Qashqadaryo";
+import Samarqand from "./pages/Samarqand";
+import Sirdaryo from "./pages/Sirdaryo";
+import Surxondaryo from "./pages/Surxondaryo";
+import Toshkent from "./pages/Toshkent";
 
-const ProtectedRoute = () => {
-  const token = localStorage.getItem("token");
-  if (!token) return <Navigate to="/signin" replace />;
-  return <Outlet />;
-};
-
-function App() {
-  const { settings } = useTheme();
-
+const App = () => {
   return (
-    <div
-      className={`min-h-screen transition-colors duration-500 ${
-        settings.darkMode ? "bg-[#121212]" : "bg-[#F8F9FA]"
-      }`}
-    >
-      <Routes>
-        <Route path="/" element={<TalantHome />} />
-        <Route path="/signin" element={<SignIn />} />
-        <Route path="/registration/step-1" element={<RegistrationForm />} />
-        <Route
-          path="/registration/step-2"
-          element={<RegistrationFormStepTwo />}
-        />
-        <Route
-          path="/registration/step-3"
-          element={<RegistrationFormStepThree />}
-        />
-        <Route path="/verify-account" element={<VerifyAccount />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/jobs" element={<HomeJob />} />
-        <Route path="/talents" element={<HomeTalents />} />
+    <Routes>
+      {/* Birinchi bo'lib Login sahifasi chiqadi */}
+      <Route path="/" element={<LoginPage />} />
 
-        <Route element={<ProtectedRoute />}>
-          <Route element={<MainLayout />}>
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/alerts" element={<JobAlerts />} />
-            <Route path="/matches" element={<JobMatches />} />
-            <Route path="/job-post/:id" element={<JobDetail />} />
-            <Route path="/job-details/:id" element={<CompanyDetail />} />
-            <Route path="/sss" element={<Congratulations />} />
-            <Route path="/settings" element={<Setting />} />
-            <Route path="/faq" element={<Faq />} />
-            <Route path="/contacts" element={<Contact />} />
-            <Route path="/reactions" element={<Reactions />} />
-          </Route>
-        </Route>
-
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </div>
+      {/* Viloyatlar yo'llari */}
+      <Route path="/andijon" element={<Andijon />} />
+      <Route path="/buxoro" element={<Buxoro />} />
+      <Route path="/fargona" element={<Fargona />} />
+      <Route path="/jizzax" element={<Jizzax />} />
+      <Route path="/xorazm" element={<Xorazm />} />
+      <Route path="/namangan" element={<Namangan />} />
+      <Route path="/navoiy" element={<Navoiy />} />
+      <Route path="/qashqadaryo" element={<Qashqadaryo />} />
+      <Route path="/samarqand" element={<Samarqand />} />
+      <Route path="/sirdaryo" element={<Sirdaryo />} />
+      <Route path="/surxondaryo" element={<Surxondaryo />} />
+      <Route path="/toshkent" element={<Toshkent />} />
+    </Routes>
   );
-}
+};
 
 export default App;
